@@ -32,3 +32,5 @@ en, de, el, es, fr, ja, nl, pl, pt-br, ro
 - No talking indicator for proximity voice.
 - No radio or phone audio effect, and no per-player volume.
 - Routing buckets are not separated: logged-in players in different buckets at the same spot may hear each other.
+
+`/radio` without a number shows the usage.

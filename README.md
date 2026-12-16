@@ -27,3 +27,5 @@ Settings: `shared/config.lua`. Language: `setr rsg_locale "en"`. See DOCS.md for
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
+
+`/radio` without a number shows the usage.

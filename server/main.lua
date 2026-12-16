@@ -121,9 +121,7 @@ end
 AddEventHandler('rsg-core:server:playerLoaded', function(src) add(src) end)
 AddEventHandler('rsg-core:server:playerUnloaded', function(src) remove(src) end)
 AddEventHandler('playerDropped', function()
-    local src = source
-    remove(src)
-    muted[src] = nil -- server IDs are reused
+    muted[source] = nil -- server IDs are reused; rsg-core's unload handles the channels
 end)
 
 RegisterNetEvent('rsg-voice:server:ready', function()
@@ -152,7 +150,8 @@ end)
 RegisterCommand('radio', function(src, args)
     if src == 0 then return end
     local freq = math.tointeger(tonumber(args[1]))
-    if not freq or not setRadio(src, freq) then return notify(src, L('radio_denied', Config.MaxFrequency)) end
+    if not freq then return notify(src, L('usage', '/radio [0-' .. Config.MaxFrequency .. ']')) end
+    if not setRadio(src, freq) then return notify(src, L('radio_denied', Config.MaxFrequency)) end
     notify(src, freq == 0 and L('radio_left') or L('radio_joined', freq))
 end, false)
 
