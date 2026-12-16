@@ -4,7 +4,7 @@
 
 ## How it works
 The server creates every channel, so clients cannot join or listen on their own.
-- Proximity: one spatial channel per range. Players are in all of them and can speak only in their chosen one.
+- Proximity: one spatial channel per range in each routing bucket, so instances are separated (checked every `Config.BucketCheck` ms; radio and calls still cross buckets). Players are in all of their bucket's channels and can speak only in their chosen one.
 - Radio and calls: non-spatial channels, created on demand and deleted when empty.
 - Voice starts when a character loads and stops on logout.
 
@@ -27,10 +27,13 @@ None.
 ## Languages
 en, de, el, es, fr, ja, nl, pl, pt-br, ro
 
+## Indicators and sounds
+- The range box lights up while your own voice is picked up.
+- Radio transmissions start and end with a click for the talker and listeners (`Config.RadioClicks`).
+
 ## Known limitations
-- Not tested on a live Enhanced server.
-- No talking indicator for proximity voice.
-- No radio or phone audio effect, and no per-player volume.
-- Routing buckets are not separated: logged-in players in different buckets at the same spot may hear each other.
+- Not tested on a live Enhanced server. The talking indicator and clicks in particular need checking in game.
+- No radio or phone audio filter, and no per-player volume: Enhanced's voice API does not offer either.
+- The indicator shows only your own voice; nearby speakers are not listed.
 
 `/radio` without a number shows the usage.

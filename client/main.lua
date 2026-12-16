@@ -1,11 +1,15 @@
-local state, talkers, transmitting = nil, {}, false
+local state, talkers, transmitting, speaking = nil, {}, false, false
+
+local function click(name)
+    if Config.RadioClicks then PlaySoundFrontend(-1, name, 'CB_RADIO_SFX', true) end
+end
 
 local function render()
     if not state then return SendNUIMessage({ visible = false }) end
     local names = {}
     for _, name in pairs(talkers) do names[#names + 1] = name end
     SendNUIMessage({
-        visible = true, muted = state.muted, transmitting = transmitting,
+        visible = true, muted = state.muted, transmitting = transmitting, speaking = speaking,
         step = state.range, steps = #Config.Ranges,
         range = L(Config.Ranges[state.range].key),
         radio = state.radio ~= 0 and L('radio', state.radio) or false,
@@ -22,6 +26,7 @@ RegisterNetEvent('rsg-voice:client:state', function(data)
 end)
 
 RegisterNetEvent('rsg-voice:client:radioTalker', function(id, name)
+    if name and not talkers[id] then click('Start_Squelch') elseif not name and talkers[id] then click('End_Squelch') end
     talkers[id] = name or nil
     render()
 end)
@@ -34,6 +39,7 @@ RegisterKeyMapping('voicerange', L('key_range'), 'keyboard', Config.RangeKey)
 RegisterCommand('+radiotalk', function()
     if transmitting or not state or state.radio == 0 or state.muted or IsEntityDead(PlayerPedId()) then return end
     transmitting = true
+    click('Start_Squelch')
     TriggerServerEvent('rsg-voice:server:radioTalk', true)
     render()
     CreateThread(function()
@@ -50,10 +56,23 @@ end, false)
 RegisterCommand('-radiotalk', function()
     if not transmitting then return end
     transmitting = false
+    click('End_Squelch')
     TriggerServerEvent('rsg-voice:server:radioTalk', false)
     render()
 end, false)
 RegisterKeyMapping('+radiotalk', L('key_radio'), 'keyboard', Config.RadioKey)
+
+-- Lights the HUD while your own voice is being picked up.
+CreateThread(function()
+    while true do
+        Wait(150)
+        local now = state ~= nil and not state.muted and NetworkIsPlayerTalking(PlayerId()) and true or false
+        if now ~= speaking then
+            speaking = now
+            render()
+        end
+    end
+end)
 
 CreateThread(function()
     while not NetworkIsSessionStarted() do Wait(100) end

@@ -2,7 +2,7 @@
 
 > **For FiveM for GTA V Enhanced only.** Uses Enhanced's server-side voice API. Not for FiveM Legacy or RedM. Not yet tested on a live server.
 
-Proximity voice with three ranges, radio with job-locked frequencies, calls for phone scripts, admin mute and a small HUD. No `sv_mumble` needed.
+Proximity voice with three ranges, radio with job-locked frequencies, calls for phone scripts, routing bucket separation, admin mute and a small HUD with a talking indicator. No `sv_mumble` needed.
 
 ## Install
 Requires rsg-core and OneSync. Add to server.cfg:

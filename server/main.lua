@@ -1,10 +1,8 @@
 -- The server owns every voice channel, so clients cannot join or listen on their own.
 local core = exports['rsg-core']
-local ranges, radios, calls = {}, {}, {}
-local players = {} -- src -> { range, radio, call, talking }
+local zones, radios, calls = {}, {}, {} -- zones: routing bucket -> { channels (one per range), members }
+local players = {} -- src -> { range, radio, call, talking, bucket }
 local muted = {}
-
-for i, r in ipairs(Config.Ranges) do ranges[i] = CreateVoiceChannel(1, r.distance + 0.0) end
 
 local function notify(src, msg) TriggerClientEvent('rsg-core:client:notify', src, msg) end
 
@@ -16,15 +14,40 @@ local function sync(src)
 end
 
 -- Muted means "can hear, cannot speak".
--- Everyone is in every range channel but only speaks in their chosen one,
+-- Everyone is in every range channel of their routing bucket but only speaks in their chosen one,
 -- so a whispering player still hears someone who is shouting.
 local function applyMutes(src)
     local p = players[src]
     if not p then return end
     local m = muted[src] == true
-    for i, channel in ipairs(ranges) do SetPlayerMutedInVoiceChannel(channel, src, m or i ~= p.range) end
+    for i, channel in ipairs(zones[p.bucket].channels) do SetPlayerMutedInVoiceChannel(channel, src, m or i ~= p.range) end
     if p.radio ~= 0 then SetPlayerMutedInVoiceChannel(radios[p.radio].channel, src, m or not p.talking) end
     if p.call ~= 0 then SetPlayerMutedInVoiceChannel(calls[p.call].channel, src, m) end
+end
+
+-- Proximity channels exist once per routing bucket, so instances cannot hear each other.
+local function enterZone(src)
+    local p = players[src]
+    p.bucket = GetPlayerRoutingBucket(src)
+    local zone = zones[p.bucket]
+    if not zone then
+        zone = { channels = {}, members = {} }
+        for i, r in ipairs(Config.Ranges) do zone.channels[i] = CreateVoiceChannel(1, r.distance + 0.0) end
+        zones[p.bucket] = zone
+    end
+    zone.members[src] = true
+    for _, channel in ipairs(zone.channels) do AddPlayerToVoiceChannel(channel, src) end
+end
+
+local function leaveZone(src)
+    local bucket = players[src].bucket
+    local zone = zones[bucket]
+    zone.members[src] = nil
+    for _, channel in ipairs(zone.channels) do RemovePlayerFromVoiceChannel(channel, src) end
+    if not next(zone.members) then
+        for _, channel in ipairs(zone.channels) do DeleteVoiceChannel(channel) end
+        zones[bucket] = nil
+    end
 end
 
 -- Radio and call groups: non-spatial channels, created on demand and deleted when empty.
@@ -103,7 +126,7 @@ end
 local function add(src)
     if players[src] then return end
     players[src] = { range = Config.DefaultRange, radio = 0, call = 0, talking = false }
-    for _, channel in ipairs(ranges) do AddPlayerToVoiceChannel(channel, src) end
+    enterZone(src)
     applyMutes(src)
     sync(src)
 end
@@ -112,10 +135,24 @@ local function remove(src)
     if not players[src] then return end
     setRadio(src, 0)
     setCall(src, 0)
-    for _, channel in ipairs(ranges) do RemovePlayerFromVoiceChannel(channel, src) end
+    leaveZone(src)
     players[src] = nil
     sync(src)
 end
+
+-- There is no event for bucket changes, so check for them.
+CreateThread(function()
+    while true do
+        Wait(Config.BucketCheck)
+        for src, p in pairs(players) do
+            if GetPlayerRoutingBucket(src) ~= p.bucket then
+                leaveZone(src)
+                enterZone(src)
+                applyMutes(src)
+            end
+        end
+    end
+end)
 
 -- Only logged-in characters get voice, so the character creator is silent.
 AddEventHandler('rsg-core:server:playerLoaded', function(src) add(src) end)
@@ -133,7 +170,7 @@ RegisterNetEvent('rsg-voice:server:cycleRange', function()
     local src = source
     local p = players[src]
     if not p then return end
-    p.range = p.range % #ranges + 1
+    p.range = p.range % #Config.Ranges + 1
     applyMutes(src)
     sync(src)
 end)
@@ -187,7 +224,9 @@ end)
 
 AddEventHandler('onResourceStop', function(res)
     if res ~= GetCurrentResourceName() then return end
-    for _, channel in ipairs(ranges) do DeleteVoiceChannel(channel) end
+    for _, zone in pairs(zones) do
+        for _, channel in ipairs(zone.channels) do DeleteVoiceChannel(channel) end
+    end
     for _, list in ipairs({ radios, calls }) do
         for _, group in pairs(list) do DeleteVoiceChannel(group.channel) end
     end
