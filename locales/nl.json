@@ -1,0 +1,16 @@
+{
+  "whisper": "Fluisteren",
+  "normal": "Normaal",
+  "shout": "Roepen",
+  "radio": "Radio %d",
+  "on_call": "In gesprek",
+  "muted": "Gedempt",
+  "key_range": "Stembereik wijzigen",
+  "key_radio": "Praten via de radio",
+  "radio_joined": "Radio %d betreden.",
+  "radio_left": "Radio uit.",
+  "radio_denied": "Je kunt niet op die frequentie (0-%d).",
+  "muted_player": "Speler %d gedempt.",
+  "unmuted_player": "Speler %d niet meer gedempt.",
+  "usage": "Gebruik: %s"
+}

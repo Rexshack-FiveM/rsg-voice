@@ -1,0 +1,16 @@
+{
+  "whisper": "Chuchoter",
+  "normal": "Normal",
+  "shout": "Crier",
+  "radio": "Radio %d",
+  "on_call": "En appel",
+  "muted": "Muet",
+  "key_range": "Changer la portée de la voix",
+  "key_radio": "Parler à la radio",
+  "radio_joined": "Radio %d rejointe.",
+  "radio_left": "Radio éteinte.",
+  "radio_denied": "Vous ne pouvez pas rejoindre cette fréquence (0-%d).",
+  "muted_player": "Joueur %d rendu muet.",
+  "unmuted_player": "Joueur %d n’est plus muet.",
+  "usage": "Utilisation : %s"
+}

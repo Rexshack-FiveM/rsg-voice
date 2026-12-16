@@ -1,0 +1,16 @@
+{
+  "whisper": "Șoaptă",
+  "normal": "Normal",
+  "shout": "Strigăt",
+  "radio": "Radio %d",
+  "on_call": "În apel",
+  "muted": "Mut",
+  "key_range": "Schimbă distanța vocii",
+  "key_radio": "Vorbește la radio",
+  "radio_joined": "Ai intrat pe radio %d.",
+  "radio_left": "Radio oprit.",
+  "radio_denied": "Nu poți intra pe această frecvență (0-%d).",
+  "muted_player": "Jucătorul %d a fost amuțit.",
+  "unmuted_player": "Jucătorul %d nu mai este amuțit.",
+  "usage": "Utilizare: %s"
+}

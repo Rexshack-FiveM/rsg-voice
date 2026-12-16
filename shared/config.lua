@@ -1,0 +1,16 @@
+Config = {}
+-- Proximity ranges in metres, shortest first. key is a locale key.
+Config.Ranges = {
+    { key = 'whisper', distance = 3.0 },
+    { key = 'normal', distance = 8.0 },
+    { key = 'shout', distance = 18.0 },
+}
+Config.DefaultRange = 2
+Config.RangeKey = 'F11'
+Config.RadioKey = 'LMENU' -- left alt
+Config.MaxFrequency = 999
+-- Frequencies only these jobs may join.
+Config.RestrictedRadio = {
+    { from = 1, to = 5, jobs = { police = true } },
+    { from = 6, to = 10, jobs = { ambulance = true, police = true } },
+}

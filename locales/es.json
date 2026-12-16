@@ -1,0 +1,16 @@
+{
+  "whisper": "Susurro",
+  "normal": "Normal",
+  "shout": "Grito",
+  "radio": "Radio %d",
+  "on_call": "En llamada",
+  "muted": "Silenciado",
+  "key_range": "Cambiar alcance de voz",
+  "key_radio": "Hablar por radio",
+  "radio_joined": "Te has unido a la radio %d.",
+  "radio_left": "Radio apagada.",
+  "radio_denied": "No puedes unirte a esa frecuencia (0-%d).",
+  "muted_player": "Jugador %d silenciado.",
+  "unmuted_player": "Jugador %d ya no está silenciado.",
+  "usage": "Uso: %s"
+}

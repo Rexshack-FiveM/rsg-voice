@@ -1,0 +1,16 @@
+{
+  "whisper": "Whisper",
+  "normal": "Normal",
+  "shout": "Shout",
+  "radio": "Radio %d",
+  "on_call": "On a call",
+  "muted": "Muted",
+  "key_range": "Change voice range",
+  "key_radio": "Talk on radio",
+  "radio_joined": "Joined radio %d.",
+  "radio_left": "Radio off.",
+  "radio_denied": "You cannot join that frequency (0-%d).",
+  "muted_player": "Player %d muted.",
+  "unmuted_player": "Player %d unmuted.",
+  "usage": "Usage: %s"
+}

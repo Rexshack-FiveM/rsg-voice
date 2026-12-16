@@ -1,0 +1,16 @@
+{
+  "whisper": "Szept",
+  "normal": "Normalnie",
+  "shout": "Krzyk",
+  "radio": "Radio %d",
+  "on_call": "W trakcie rozmowy",
+  "muted": "Wyciszony",
+  "key_range": "Zmień zasięg głosu",
+  "key_radio": "Mów przez radio",
+  "radio_joined": "Dołączono do radia %d.",
+  "radio_left": "Radio wyłączone.",
+  "radio_denied": "Nie możesz dołączyć do tej częstotliwości (0-%d).",
+  "muted_player": "Gracz %d wyciszony.",
+  "unmuted_player": "Gracz %d odciszony.",
+  "usage": "Użycie: %s"
+}

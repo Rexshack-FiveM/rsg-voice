@@ -1,0 +1,16 @@
+{
+  "whisper": "Flüstern",
+  "normal": "Normal",
+  "shout": "Rufen",
+  "radio": "Funk %d",
+  "on_call": "Im Gespräch",
+  "muted": "Stumm",
+  "key_range": "Sprechweite ändern",
+  "key_radio": "Über Funk sprechen",
+  "radio_joined": "Funk %d beigetreten.",
+  "radio_left": "Funk aus.",
+  "radio_denied": "Dieser Frequenz kannst du nicht beitreten (0-%d).",
+  "muted_player": "Spieler %d stummgeschaltet.",
+  "unmuted_player": "Stummschaltung von Spieler %d aufgehoben.",
+  "usage": "Verwendung: %s"
+}

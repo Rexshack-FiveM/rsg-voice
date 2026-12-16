@@ -1,0 +1,62 @@
+local state, talkers, transmitting = nil, {}, false
+
+local function render()
+    if not state then return SendNUIMessage({ visible = false }) end
+    local names = {}
+    for _, name in pairs(talkers) do names[#names + 1] = name end
+    SendNUIMessage({
+        visible = true, muted = state.muted, transmitting = transmitting,
+        step = state.range, steps = #Config.Ranges,
+        range = L(Config.Ranges[state.range].key),
+        radio = state.radio ~= 0 and L('radio', state.radio) or false,
+        call = state.call ~= 0 and L('on_call') or false,
+        mutedText = L('muted'), talkers = names,
+    })
+end
+
+RegisterNetEvent('rsg-voice:client:state', function(data)
+    if not data or not state or data.radio ~= state.radio then talkers = {} end
+    state = data or nil
+    if not state or state.radio == 0 then transmitting = false end
+    render()
+end)
+
+RegisterNetEvent('rsg-voice:client:radioTalker', function(id, name)
+    talkers[id] = name or nil
+    render()
+end)
+
+RegisterCommand('voicerange', function()
+    if state then TriggerServerEvent('rsg-voice:server:cycleRange') end
+end, false)
+RegisterKeyMapping('voicerange', L('key_range'), 'keyboard', Config.RangeKey)
+
+RegisterCommand('+radiotalk', function()
+    if transmitting or not state or state.radio == 0 or state.muted or IsEntityDead(PlayerPedId()) then return end
+    transmitting = true
+    TriggerServerEvent('rsg-voice:server:radioTalk', true)
+    render()
+    CreateThread(function()
+        while transmitting do
+            -- Hold the game's push-to-talk so the mic opens with the radio key.
+            SetControlNormal(0, 249, 1.0)
+            SetControlNormal(1, 249, 1.0)
+            SetControlNormal(2, 249, 1.0)
+            Wait(0)
+        end
+    end)
+end, false)
+
+RegisterCommand('-radiotalk', function()
+    if not transmitting then return end
+    transmitting = false
+    TriggerServerEvent('rsg-voice:server:radioTalk', false)
+    render()
+end, false)
+RegisterKeyMapping('+radiotalk', L('key_radio'), 'keyboard', Config.RadioKey)
+
+CreateThread(function()
+    while not NetworkIsSessionStarted() do Wait(100) end
+    Wait(1000) -- let the NUI page load
+    TriggerServerEvent('rsg-voice:server:ready')
+end)

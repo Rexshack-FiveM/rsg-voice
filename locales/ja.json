@@ -1,0 +1,16 @@
+{
+  "whisper": "ささやき",
+  "normal": "通常",
+  "shout": "叫ぶ",
+  "radio": "無線 %d",
+  "on_call": "通話中",
+  "muted": "ミュート中",
+  "key_range": "声の範囲を変更",
+  "key_radio": "無線で話す",
+  "radio_joined": "無線 %d に参加しました。",
+  "radio_left": "無線を切りました。",
+  "radio_denied": "その周波数には参加できません (0-%d)。",
+  "muted_player": "プレイヤー %d をミュートしました。",
+  "unmuted_player": "プレイヤー %d のミュートを解除しました。",
+  "usage": "使い方: %s"
+}
