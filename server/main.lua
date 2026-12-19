@@ -103,10 +103,15 @@ local function setRadio(src, freq)
         talking(src, false)
         leave(radios, p.radio, src)
     end
+    local before = p.radio
     p.radio = freq
     if freq ~= 0 then join(radios, freq, src) end
     applyMutes(src)
     sync(src)
+    if Config.LogRadio then
+        core:Log('voice', 'radio', { src = src, title = freq == 0 and 'Left the radio' or 'Joined a radio frequency', fields = {
+            { name = 'Frequency', value = freq == 0 and '-' or freq }, { name = 'Previous', value = before == 0 and '-' or before } } })
+    end
     return true
 end
 
@@ -188,7 +193,12 @@ RegisterCommand('radio', function(src, args)
     if src == 0 then return end
     local freq = math.tointeger(tonumber(args[1]))
     if not freq then return notify(src, L('usage', '/radio [0-' .. Config.MaxFrequency .. ']')) end
-    if not setRadio(src, freq) then return notify(src, L('radio_denied', Config.MaxFrequency)) end
+    if not setRadio(src, freq) then
+        if Config.LogRadioDenied and players[src] then
+            core:Log('voice', 'radio_denied', { src = src, title = 'Radio frequency refused', level = 'warn', fields = { { name = 'Frequency', value = freq } } })
+        end
+        return notify(src, L('radio_denied', Config.MaxFrequency))
+    end
     notify(src, freq == 0 and L('radio_left') or L('radio_joined', freq))
 end, false)
 
@@ -205,6 +215,10 @@ RegisterCommand('voicemute', function(src, args)
     if id and players[id] then
         setMuted(id, not muted[id])
         msg = L(muted[id] and 'muted_player' or 'unmuted_player', id)
+        if Config.LogMute then
+            core:Log('voice', 'mute', { src = src > 0 and src or nil, target = id, title = muted[id] and 'Player voice muted' or 'Player voice unmuted', level = 'admin',
+                text = src == 0 and 'Run from the server console.' or nil })
+        end
     end
     if src == 0 then print(msg) else notify(src, msg) end
 end, true)

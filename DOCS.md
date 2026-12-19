@@ -37,3 +37,8 @@ en, de, el, es, fr, ja, nl, pl, pt-br, ro
 - The indicator shows only your own voice; nearby speakers are not listed.
 
 `/radio` without a number shows the usage.
+
+## Discord log
+Uses the shared webhook system of rsg-core, channel `voice`. Set `set rsg_webhook_voice "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
+Radio joins and leaves (`Config.LogRadio`), refused radio frequencies, which shows who tries restricted channels (`Config.LogRadioDenied`), and staff `/voicemute` (`Config.LogMute`).
+Entries are embeds with the player, character, job, Discord mention, license and position. Use `/webhooktest voice` to check it. See the rsg-core DOCS.md for every option.

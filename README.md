@@ -24,6 +24,10 @@ Remove `sv_mumble`, pma-voice and any other voice resource. No database tables.
 
 Settings: `shared/config.lua`. Language: `setr rsg_locale "en"`. See DOCS.md for the API.
 
+## Discord log
+Uses the shared webhook system of rsg-core, channel `voice`. Set `set rsg_webhook_voice "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
+Radio joins and leaves (`Config.LogRadio`), refused radio frequencies, which shows who tries restricted channels (`Config.LogRadioDenied`), and staff `/voicemute` (`Config.LogMute`).
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

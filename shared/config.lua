@@ -16,3 +16,8 @@ Config.RestrictedRadio = {
 }
 Config.RadioClicks = true -- click when a radio transmission starts and ends
 Config.BucketCheck = 1000 -- ms between routing bucket checks
+
+-- Discord log (rsg-core webhook channel "voice").
+Config.LogRadio = true -- players joining or leaving a radio frequency
+Config.LogRadioDenied = true -- players trying a frequency they may not use (shows who tries to reach restricted channels)
+Config.LogMute = true -- /voicemute by staff
