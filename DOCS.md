@@ -42,3 +42,6 @@ en, de, el, es, fr, ja, nl, pl, pt-br, ro
 Uses the shared webhook system of rsg-core, channel `voice`. Set `set rsg_webhook_voice "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
 Radio joins and leaves (`Config.LogRadio`), refused radio frequencies, which shows who tries restricted channels (`Config.LogRadioDenied`), and staff `/voicemute` (`Config.LogMute`).
 Entries are embeds with the player, character, job, Discord mention, license and position. Use `/webhooktest voice` to check it. See the rsg-core DOCS.md for every option.
+
+## Changes in 1.2.1
+- Radio talk presses (10 per second) and range changes (4 per second) are rate limited per player; the radio access check uses the cheap `GetJob` export.

@@ -85,10 +85,10 @@ local function talking(src, state)
 end
 
 local function canUse(src, freq)
-    local data = core:GetPlayerData(src)
-    if not data then return false end
+    local job = core:GetJob(src) -- cheap: GetPlayerData copies the whole record and this runs on every push-to-talk press
+    if not job then return false end
     for _, r in ipairs(Config.RestrictedRadio) do
-        if freq >= r.from and freq <= r.to then return r.jobs[data.job.name] == true end
+        if freq >= r.from and freq <= r.to then return r.jobs[job.name] == true end
     end
     return true
 end
@@ -171,10 +171,18 @@ RegisterNetEvent('rsg-voice:server:ready', function()
     if players[src] then sync(src) elseif core:GetPlayerData(src) then add(src) end
 end)
 
+-- Clients are limited: a flood of these would make the server rebuild mutes and message radio members over and over.
+local lastCycle, lastTalk = {}, {}
+AddEventHandler('playerDropped', function() lastCycle[source], lastTalk[source] = nil, nil end)
+AddEventHandler('rsg-core:server:playerUnloaded', function(src) lastCycle[src], lastTalk[src] = nil, nil end)
+
 RegisterNetEvent('rsg-voice:server:cycleRange', function()
     local src = source
     local p = players[src]
     if not p then return end
+    local now = GetGameTimer()
+    if lastCycle[src] and now - lastCycle[src] < 250 then return end
+    lastCycle[src] = now
     p.range = p.range % #Config.Ranges + 1
     applyMutes(src)
     sync(src)
@@ -184,6 +192,12 @@ RegisterNetEvent('rsg-voice:server:radioTalk', function(state)
     local src = source
     local p = players[src]
     if not p or p.radio == 0 then return end
+    -- Releasing the key is always accepted; pressing it at most 10 times a second.
+    if state == true then
+        local now = GetGameTimer()
+        if lastTalk[src] and now - lastTalk[src] < 100 then return end
+        lastTalk[src] = now
+    end
     -- The job may have changed since joining.
     if not canUse(src, p.radio) then return setRadio(src, 0) end
     talking(src, state == true)
