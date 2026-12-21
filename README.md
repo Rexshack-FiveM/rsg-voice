@@ -33,3 +33,6 @@ Radio joins and leaves (`Config.LogRadio`), refused radio frequencies, which sho
 - https://rexshack.tebex.store
 
 `/radio` without a number shows the usage.
+
+## Notifications (1.3.0)
+Messages to the player now use rsg-core's notification system (needs rsg-core 2.11.0 or newer): each one has a type (info, success, warning or error) and, where it helps, an icon, and players can review them with `/notifications` or silence the quiet ones with `/dnd`. No settings or behaviour changed.

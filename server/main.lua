@@ -4,7 +4,7 @@ local zones, radios, calls = {}, {}, {} -- zones: routing bucket -> { channels (
 local players = {} -- src -> { range, radio, call, talking, bucket }
 local muted = {}
 
-local function notify(src, msg) TriggerClientEvent('rsg-core:client:notify', src, msg) end
+local function notify(src, msg, kind, icon) exports['rsg-core']:Notify(src, { description = msg, type = kind, icon = icon }) end
 
 local function sync(src)
     local p = players[src]
@@ -206,14 +206,14 @@ end)
 RegisterCommand('radio', function(src, args)
     if src == 0 then return end
     local freq = math.tointeger(tonumber(args[1]))
-    if not freq then return notify(src, L('usage', '/radio [0-' .. Config.MaxFrequency .. ']')) end
+    if not freq then return notify(src, L('usage', '/radio [0-' .. Config.MaxFrequency .. ']'), 'warn') end
     if not setRadio(src, freq) then
         if Config.LogRadioDenied and players[src] then
             core:Log('voice', 'radio_denied', { src = src, title = 'Radio frequency refused', level = 'warn', fields = { { name = 'Frequency', value = freq } } })
         end
-        return notify(src, L('radio_denied', Config.MaxFrequency))
+        return notify(src, L('radio_denied', Config.MaxFrequency), 'error')
     end
-    notify(src, freq == 0 and L('radio_left') or L('radio_joined', freq))
+    notify(src, freq == 0 and L('radio_left') or L('radio_joined', freq), freq == 0 and 'info' or 'success')
 end, false)
 
 local function setMuted(src, state)
@@ -234,7 +234,7 @@ RegisterCommand('voicemute', function(src, args)
                 text = src == 0 and 'Run from the server console.' or nil })
         end
     end
-    if src == 0 then print(msg) else notify(src, msg) end
+    if src == 0 then print(msg) else notify(src, msg, id and players[id] and 'success' or 'warn') end
 end, true)
 
 -- For other server resources. Phone scripts give both callers the same call id; 0 leaves.

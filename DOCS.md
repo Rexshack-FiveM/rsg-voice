@@ -45,3 +45,6 @@ Entries are embeds with the player, character, job, Discord mention, license and
 
 ## Changes in 1.2.1
 - Radio talk presses (10 per second) and range changes (4 per second) are rate limited per player; the radio access check uses the cheap `GetJob` export.
+
+## Notifications (1.3.0)
+Messages to the player now use rsg-core's notification system (needs rsg-core 2.11.0 or newer): each one has a type (info, success, warning or error) and, where it helps, an icon, and players can review them with `/notifications` or silence the quiet ones with `/dnd`. No settings or behaviour changed.
