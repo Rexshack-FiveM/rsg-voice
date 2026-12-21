@@ -4,19 +4,36 @@ local function click(name)
     if Config.RadioClicks then PlaySoundFrontend(-1, name, 'CB_RADIO_SFX', true) end
 end
 
+-- Another HUD can draw the indicator instead: it listens to rsg-voice:client:hud and hides ours.
+local indicatorHidden, hudState = false, false
+
 local function render()
-    if not state then return SendNUIMessage({ visible = false }) end
+    if not state then
+        hudState = false
+        TriggerEvent('rsg-voice:client:hud', false)
+        return SendNUIMessage({ visible = false })
+    end
     local names = {}
     for _, name in pairs(talkers) do names[#names + 1] = name end
-    SendNUIMessage({
+    hudState = {
         visible = true, muted = state.muted, transmitting = transmitting, speaking = speaking,
         step = state.range, steps = #Config.Ranges,
         range = L(Config.Ranges[state.range].key),
         radio = state.radio ~= 0 and L('radio', state.radio) or false,
         call = state.call ~= 0 and L('on_call') or false,
         mutedText = L('muted'), talkers = names,
-    })
+    }
+    TriggerEvent('rsg-voice:client:hud', hudState)
+    SendNUIMessage(indicatorHidden and { visible = false } or hudState)
 end
+
+exports('GetHudState', function() return hudState end)
+exports('SetIndicatorHidden', function(hidden)
+    hidden = hidden == true
+    if hidden == indicatorHidden then return end
+    indicatorHidden = hidden
+    render()
+end)
 
 RegisterNetEvent('rsg-voice:client:state', function(data)
     if not data or not state or data.radio ~= state.radio then talkers = {} end

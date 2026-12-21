@@ -48,3 +48,8 @@ Entries are embeds with the player, character, job, Discord mention, license and
 
 ## Notifications (1.3.0)
 Messages to the player now use rsg-core's notification system (needs rsg-core 2.11.0 or newer): each one has a type (info, success, warning or error) and, where it helps, an icon, and players can review them with `/notifications` or silence the quiet ones with `/dnd`. No settings or behaviour changed.
+
+## Other HUDs (1.4.0)
+- Client event `rsg-voice:client:hud (data or false)`: fired whenever the indicator changes. `data` has `muted`, `speaking`, `transmitting`, `step`, `steps`, `range`, `radio`, `call`, `mutedText` and `talkers`.
+- Client export `GetHudState()`: the same data, or false.
+- Client export `SetIndicatorHidden(true or false)`: hides the built-in indicator while another HUD draws it. rsg-hud does this itself.
