@@ -19,8 +19,10 @@ Remove `sv_mumble`, pma-voice and any other voice resource. No database tables.
 | Action | Default |
 |---|---|
 | Change range | F11 |
-| Talk on radio | Left Alt (hold) |
+| Talk on radio | Caps Lock (hold) |
 | Join a frequency | `/radio 20` (`/radio 0` leaves) |
+
+The defaults are `Config.RangeKey` and `Config.RadioKey`. A player who has joined before keeps the key they had; they change it in the game's key settings. Until 1.4.0 the radio was on Left Alt, which is also the rsg-target key.
 
 Settings: `shared/config.lua`. Language: `setr rsg_locale "en"`. See DOCS.md for the API.
 

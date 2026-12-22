@@ -7,7 +7,7 @@ Config.Ranges = {
 }
 Config.DefaultRange = 2
 Config.RangeKey = 'F11'
-Config.RadioKey = 'LMENU' -- left alt
+Config.RadioKey = 'CAPITAL' -- caps lock (left alt is the target key of rsg-target)
 Config.MaxFrequency = 999
 -- Frequencies only these jobs may join.
 Config.RestrictedRadio = {
