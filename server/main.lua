@@ -162,6 +162,11 @@ end)
 -- Only logged-in characters get voice, so the character creator is silent.
 AddEventHandler('rsg-core:server:playerLoaded', function(src) add(src) end)
 AddEventHandler('rsg-core:server:playerUnloaded', function(src) remove(src) end)
+-- Whoever leaves the police or ambulance job may not keep listening to their frequencies.
+AddEventHandler('rsg-core:server:jobChanged', function(src)
+    local p = players[src]
+    if p and p.radio ~= 0 and not canUse(src, p.radio) and setRadio(src, 0) then notify(src, L('radio_left'), 'info') end
+end)
 AddEventHandler('playerDropped', function()
     muted[source] = nil -- server IDs are reused; rsg-core's unload handles the channels
 end)

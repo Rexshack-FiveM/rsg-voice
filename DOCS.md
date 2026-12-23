@@ -53,3 +53,7 @@ Messages to the player now use rsg-core's notification system (needs rsg-core 2.
 - Client event `rsg-voice:client:hud (data or false)`: fired whenever the indicator changes. `data` has `muted`, `speaking`, `transmitting`, `step`, `steps`, `range`, `radio`, `call`, `mutedText` and `talkers`.
 - Client export `GetHudState()`: the same data, or false.
 - Client export `SetIndicatorHidden(true or false)`: hides the built-in indicator while another HUD draws it. rsg-hud does this itself.
+
+## 1.4.2: fixes
+
+- Losing or switching a job turns a restricted radio frequency off at once. Before, the player kept listening until they pressed the radio key.

@@ -30,6 +30,10 @@ Settings: `shared/config.lua`. Language: `setr rsg_locale "en"`. See DOCS.md for
 Uses the shared webhook system of rsg-core, channel `voice`. Set `set rsg_webhook_voice "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
 Radio joins and leaves (`Config.LogRadio`), refused radio frequencies, which shows who tries restricted channels (`Config.LogRadioDenied`), and staff `/voicemute` (`Config.LogMute`).
 
+## 1.4.2: fixes
+
+- Losing or switching a job turns a restricted radio frequency off at once. Before, the player kept listening until they pressed the radio key.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
